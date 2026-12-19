@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="so" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafarSom — Fiisaha Online, Tigidhada, Hoteelada & Kaaliyaha AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070d19; --bg-card: rgba(15, 25, 45, 0.72); --bg-card-hover: rgba(23, 38, 68, 0.9);
+      --border: rgba(148, 163, 184, 0.16); --border-glow: rgba(56, 189, 248, 0.45); --text-main: #f8fafc;
+      --text-muted: #94a3b8; --accent-sky: #38bdf8; --accent-teal: #2dd4bf; --accent-amber: #fbbf24;
+      --accent-indigo: #818cf8; --radius: 18px; --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; min-height: 100vh; }
+    .mesh-bg { position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.16), transparent 42%), radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.14), transparent 40%), radial-gradient(circle at 50% 85%, rgba(129, 140, 248, 0.14), transparent 45%), var(--bg-dark); animation: bgPulse 14s ease-in-out infinite alternate; }
+    @keyframes bgPulse { 0% { filter: hue-rotate(0deg) brightness(1); } 100% { filter: hue-rotate(18deg) brightness(1.08); } }
+    .grid-overlay { position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%); }
+    header { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(7, 13, 25, 0.78); border-bottom: 1px solid var(--border); }
+    .nav-container { max-width: 1240px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .brand-badge { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-sky), var(--accent-teal)); display: grid; place-items: center; color: #04101f; font-weight: 800; box-shadow: 0 0 24px rgba(56, 189, 248, 0.35); }
+    .brand span { background: linear-gradient(90deg, var(--accent-sky), var(--accent-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    nav { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 999px; transition: var(--transition); }
+    nav a:hover, nav a.active { color: var(--text-main); background: rgba(56, 189, 248, 0.12); }
+    .hero { max-width: 1240px; margin: 0 auto; padding: 3.5rem 1.25rem 2.25rem; position: relative; }
+    .hero-card { background: linear-gradient(145deg, rgba(15, 27, 49, 0.85), rgba(9, 17, 33, 0.92)); border: 1px solid var(--border); border-radius: 26px; padding: clamp(1.75rem, 4vw, 3.25rem); position: relative; overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(55px); pointer-events: none; animation: floatOrb 8s ease-in-out infinite; }
+    .orb-1 { width: 240px; height: 240px; background: rgba(56, 189, 248, 0.22); top: -60px; right: -40px; }
+    .orb-2 { width: 200px; height: 200px; background: rgba(45, 212, 191, 0.18); bottom: -60px; left: 10%; animation-delay: -3s; }
+    @keyframes floatOrb { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-14px, 16px) scale(1.08); } }
+    .pill-tag { display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: var(--accent-sky); font-size: 0.82rem; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.1rem; animation: fadeUp 0.6s ease both; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.35rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; max-width: 820px; margin-bottom: 1rem; animation: fadeUp 0.7s ease both; }
+    .hero h1 .grad { background: linear-gradient(90deg, var(--accent-sky), var(--accent-teal), var(--accent-amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p.lead { color: var(--text-muted); font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 720px; margin-bottom: 1.75rem; animation: fadeUp 0.8s ease both; }
+    .flight-strip { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(7, 13, 25, 0.65); border: 1px dashed rgba(56, 189, 248, 0.35); border-radius: 14px; max-width: 640px; margin-bottom: 2rem; font-size: 0.88rem; color: #cbd5e1; overflow: hidden; animation: fadeUp 0.85s ease both; }
+    .flight-line { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), var(--accent-teal), rgba(56, 189, 248, 0.2)); position: relative; }
+    .plane-mover { position: absolute; top: -11px; left: 0; font-size: 1.1rem; animation: flyAcross 5.5s linear infinite; }
+    @keyframes flyAcross { 0% { left: -6%; opacity: 0.2; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 96%; opacity: 0.2; } }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; animation: fadeUp 0.95s ease both; }
+    .stat-box { background: rgba(15, 25, 45, 0.68); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.15rem; transition: var(--transition); }
+    .stat-box:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+    .stat-num { font-size: 1.75rem; font-weight: 800; color: var(--accent-sky); line-height: 1.1; }
+    .stat-label { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    main { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 4.5rem; }
+    section { margin-top: 3.5rem; scroll-margin-top: 84px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+    .section-head h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { color: var(--text-muted); font-size: 0.95rem; max-width: 600px; }
+    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.35rem; align-items: center; }
+    .search-input { flex: 1 1 260px; background: rgba(15, 25, 45, 0.85); border: 1px solid var(--border); color: var(--text-main); padding: 0.72rem 1rem; border-radius: 12px; font-family: inherit; font-size: 0.94rem; outline: none; transition: var(--transition); }
+    .search-input:focus { border-color: var(--accent-sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .filter-group { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .chip-btn { background: rgba(15, 25, 45, 0.75); border: 1px solid var(--border); color: var(--text-muted); padding: 0.55rem 0.95rem; border-radius: 999px; font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .chip-btn:hover { color: var(--text-main); border-color: rgba(56, 189, 248, 0.4); }
+    .chip-btn.active { background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(45, 212, 191, 0.22)); border-color: var(--accent-sky); color: var(--text-main); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1rem; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; transition: var(--transition); position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 60%); opacity: 0; transition: var(--transition); pointer-events: none; }
+    .card:hover { background: var(--bg-card-hover); border-color: var(--border-glow); transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); }
+    .card:hover::before { opacity: 1; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.65rem; }
+    .flag-emoji { font-size: 1.8rem; line-height: 1; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(45, 212, 191, 0.14); color: var(--accent-teal); border: 1px solid rgba(45, 212, 191, 0.28); white-space: nowrap; }
+    .badge.amber { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.28); }
+    .badge.indigo { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border-color: rgba(129, 140, 248, 0.32); }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-top: 0.35rem; }
+    .card p { font-size: 0.85rem; color: var(--text-muted); }
+    .ext-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; text-decoration: none; font-size: 0.85rem; font-weight: 700; color: #051120; background: linear-gradient(135deg, var(--accent-sky), var(--accent-teal)); padding: 0.58rem 0.9rem; border-radius: 11px; transition: var(--transition); }
+    .ext-btn:hover { filter: brightness(1.08); transform: scale(1.02); }
+    .ai-panel { background: linear-gradient(160deg, rgba(15, 27, 49, 0.9), rgba(10, 18, 34, 0.95)); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 22px; padding: 1.35rem; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4); }
+    .ai-top-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+    .ai-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--accent-teal); }
+    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-teal); box-shadow: 0 0 10px var(--accent-teal); animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
+    .api-key-wrap { display: flex; gap: 0.45rem; align-items: center; flex: 1 1 280px; max-width: 420px; }
+    .api-key-wrap input { width: 100%; background: rgba(7, 13, 25, 0.8); border: 1px solid var(--border); color: var(--text-main); padding: 0.48rem 0.75rem; border-radius: 10px; font-size: 0.82rem; font-family: inherit; }
+    .quick-prompts { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .quick-btn { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #e2e8f0; padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .quick-btn:hover { background: rgba(56, 189, 248, 0.22); }
+    .chat-log { max-height: 390px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; padding-right: 0.25rem; margin-bottom: 1rem; }
+    .msg { padding: 0.85rem 1rem; border-radius: 15px; max-width: 88%; font-size: 0.92rem; white-space: pre-line; animation: fadeUp 0.25s ease both; }
+    .msg.bot { align-self: flex-start; background: rgba(23, 38, 68, 0.85); border: 1px solid var(--border); color: #f1f5f9; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(45, 212, 191, 0.26)); border: 1px solid rgba(56, 189, 248, 0.45); color: #ffffff; }
+    .chat-form { display: flex; gap: 0.6rem; }
+    .chat-form input { flex: 1; background: rgba(7, 13, 25, 0.85); border: 1px solid var(--border); color: var(--text-main); padding: 0.78rem 1rem; border-radius: 12px; font-family: inherit; font-size: 0.94rem; outline: none; }
+    .chat-form input:focus { border-color: var(--accent-sky); }
+    .send-btn { background: linear-gradient(135deg, var(--accent-sky), var(--accent-teal)); color: #04101f; border: none; padding: 0 1.25rem; border-radius: 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: var(--transition); }
+    .send-btn:hover { filter: brightness(1.08); }
+    .disclaimer { margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); }
+    footer { border-top: 1px solid var(--border); padding: 2rem 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.86rem; background: rgba(7, 13, 25, 0.8); }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div><div class="grid-overlay"></div>
+  <header><div class="nav-container">
+    <a href="#" class="brand"><div class="brand-badge">✈</div><div>Safar<span>Som</span></div></a>
+    <nav><a href="#visas" class="active">Fiisaha (30 Dal)</a><a href="#flights">Tigidhada (22+)</a><a href="#hotels">Hoteelada</a><a href="#ai-guide">Kaaliyaha AI</a></nav>
+  </div></header>
+  <section class="hero"><div class="hero-card"><div class="orb orb-1"></div><div class="orb orb-2"></div>
+    <div class="pill-tag">🌍 Xarunta Safarrada Caalamiga ah • Af-Soomaali</div>
+    <h1>Safar Fudud, Xiriir Rasmi ah & <span class="grad">Talooyin AI</span></h1>
+    <p class="lead">Ujeeddo kasta oo safar — <strong>waxbarasho, caafimaad, ama dalxiis</strong> — waxaad halkan ka helaysaa xiriiriyeyaasha rasmiga ah ee 30 dal oo fiisaha online-ka ah bixiya, 22+ diyaaradood & aaladaha isbarbardhigga tigidhada, hoteelo raqiis ah, iyo kaaliye AI oo kuu sheegaya meelaha aad dalxiisi karto.</p>
+    <div class="flight-strip"><span>Muqdisho (MGQ)</span><div class="flight-line"><div class="plane-mover">✈️</div></div><span>Istanbul • Nairobi • Doha • London • Kuala Lumpur</span></div>
+    <div class="stats-grid"><div class="stat-box"><div class="stat-num" data-target="30">0</div><div class="stat-label">Dal oo leh Portal Fiiso Online</div></div><div class="stat-box"><div class="stat-num" data-target="22">0</div><div class="stat-label">Diyaarado & Aalado Tigidh</div></div><div class="stat-box"><div class="stat-num" data-target="5">0</div><div class="stat-label">Goobo Hoteelo Raqiis ah</div></div><div class="stat-box"><div class="stat-num">24/7</div><div class="stat-label">Kaaliyaha Dalxiiska ee AI</div></div></div>
+  </div></section>
+  <main>
+    <section id="visas"><div class="section-head"><div><h2>1. Dalbashada Fiisaha Online-ka ah (30 Dal)</h2><p>Xiriiriyeyaasha rasmiga ah ee dowladaha. Hubi shuruudaha dalxiiska, waxbarashada, ama daaweynta caafimaadka ka hor intaadan codsan.</p></div></div>
+      <div class="controls"><input type="text" id="visaSearch" class="search-input" placeholder="Ka raadi dal (tusaale: Turkiga, Kenya, Malaysia, UK, UAE)..." /><div class="filter-group" id="visaFilters"><button class="chip-btn active" data-filter="all">Dhammaan (30)</button><button class="chip-btn" data-filter="africa">Afrika</button><button class="chip-btn" data-filter="asia">Aasiya & Bariga Dhexe</button><button class="chip-btn" data-filter="europe-americas">Yurub & Ameerika</button></div></div><div class="cards-grid" id="visaGrid"></div>
+    </section>
+    <section id="flights"><div class="section-head"><div><h2>2. Goosashada Tigidhada Diyaaradaha (22+ Shirkadood & Aalado)</h2><p>Toos u booqo website-yada rasmiga ah ee shirkadaha diyaaradaha ama aaladaha isbarbardhigga qiimaha tigidhada.</p></div></div>
+      <div class="controls"><input type="text" id="flightSearch" class="search-input" placeholder="Ka raadi diyaarad ama aalad (tusaale: Turkish, Ethiopian, Qatar, Skyscanner)..." /><div class="filter-group" id="flightFilters"><button class="chip-btn active" data-filter="all">Dhammaan</button><button class="chip-btn" data-filter="airline">Diyaaradaha</button><button class="chip-btn" data-filter="compare">Isbarbardhigga Qiimaha</button></div></div><div class="cards-grid" id="flightGrid"></div>
+    </section>
+    <section id="hotels"><div class="section-head"><div><h2>3. Helitaanka Hoteelo Raqiis ah</h2><p>Isbarbardhig qiimaha hoteelada, qolalka, iyo guryaha martida ee magaalooyinka caalamka si aad u hesho qiimo macquul ah.</p></div></div><div class="cards-grid" id="hotelGrid"></div></section>
+    <section id="ai-guide"><div class="section-head"><div><h2>4. Kaaliyaha AI — Meelaha Aad Dalxiisi Karto & Talooyinka Safarka</h2><p>Weydii meelaha ugu fiican ee loo dalxiiso marka aad joogto magaalo ama dal gaar ah, ama codso qorshe safar oo kooban.</p></div></div>
+      <div class="ai-panel"><div class="ai-top-bar"><div class="ai-status"><span class="pulse-dot"></span><span>SafarSom AI Assistant (Af-Soomaali)</span></div><div class="api-key-wrap"><input type="password" id="geminiKeyInput" placeholder="Gemini API Key (ikhtiyaari — la'aantiis waa shaqeynayaa)" /></div></div>
+        <div class="quick-prompts"><button class="quick-btn" data-q="Waxaan joogaa Istanbul, xaggee baan ku dalxiisi karaa?">📍 Waxaan joogaa Istanbul</button><button class="quick-btn" data-q="Waxaan joogaa Nairobi, ii sheeg meelaha dalxiiska iyo kuwa raqiiska ah">📍 Waxaan joogaa Nairobi</button><button class="quick-btn" data-q="Waxaan joogaa Kuala Lumpur, xaggee ayaan booqan karaa?">📍 Waxaan joogaa Kuala Lumpur</button><button class="quick-btn" data-q="Sidee baan u helaa hotel raqiis ah iyo tigidh jaban?">💡 Talooyin qiimo jaban</button></div>
+        <div class="chat-log" id="chatLog"><div class="msg bot">Salaan! Waxaan ahay kaaliyahaaga safarka ee <strong>SafarSom</strong>.
+II sheeg halka aad hadda joogto ama dalka aad rabto inaad booqato (tusaale: <em>"Waxaan joogaa Dubai"</em> ama <em>"Meelaha dalxiiska ee Cairo"</em>), waxaan kuu sheegi doonaa meelaha aad dalxiisi karto iyo talooyin safar.</div></div>
+        <form class="chat-form" id="chatForm"><input type="text" id="chatInput" placeholder="Qor su'aashaada (tusaale: Waxaan joogaa London, meelaha dalxiiska ii sheeg)..." required /><button type="submit" class="send-btn">Dir</button></form>
+        <div class="disclaimer">Xusuus: Shuruudaha fiisaha, qiimaha tigidhada, iyo dalacsiinta hoteelada way isbeddelaan — mar walba ka hubi website-ka rasmiga ah ee dal ama shirkad kasta.</div>
+      </div>
+    </section>
+  </main>
+  <footer><strong>SafarSom</strong> • Xiriiriyeyaasha rasmiga ah ee fiisaha online-ka ah, tigidhada diyaaradaha, hoteelada, iyo kaaliyaha safarka ee AI.</footer>
+<script>
+const COUNTRIES = [
+{name:"Kenya",flag:"🇰🇪",region:"africa",visaType:"eTA",desc:"Nidaamka rasmiga ah ee oggolaanshaha safarka Kenya (dalxiis, ganacsi, iyo booqasho).",url:"https://www.etakenya.go.ke/"},
+{name:"Itoobiya",flag:"🇪🇹",region:"africa",visaType:"e-Visa",desc:"Dalbashada fiisaha elektarooniga ah ee Itoobiya online.",url:"https://www.evisa.gov.et/"},
+{name:"Rwanda",flag:"🇷🇼",region:"africa",visaType:"e-Visa",desc:"Fiisaha dalxiiska iyo shirarka ee Rwanda si online ah.",url:"https://irembo.gov.rw/"},
+{name:"Tanzania",flag:"🇹🇿",region:"africa",visaType:"e-Visa",desc:"Portal-ka rasmiga ah ee fiisaha online-ka ee Tanzania.",url:"https://visa.immigration.go.tz/"},
+{name:"Uganda",flag:"🇺🇬",region:"africa",visaType:"e-Visa",desc:"Dalbashada fiisaha Uganda ee dalxiiska, waxbarashada iyo booqashada.",url:"https://visas.immigration.go.ug/"},
+{name:"Masar (Egypt)",flag:"🇪🇬",region:"africa",visaType:"e-Visa",desc:"Fiisaha dalxiiska ee Masar ee online-ka ah.",url:"https://visa2egypt.gov.eg/"},
+{name:"South Africa",flag:"🇿🇦",region:"africa",visaType:"e-Visa",desc:"Nidaamka fiisaha online-ka ah ee Koonfur Afrika.",url:"https://www.dha.gov.za/"},
+{name:"Côte d'Ivoire",flag:"🇨🇮",region:"africa",visaType:"e-Visa",desc:"Fiisaha rasmiga ah ee online-ka ee Côte d'Ivoire.",url:"https://snedai.com/"},
+{name:"Turkiga (Türkiye)",flag:"🇹🇷",region:"asia",visaType:"e-Visa",desc:"Bogga rasmiga ah ee fiisaha elektarooniga ah ee Turkiga.",url:"https://www.evisa.gov.tr/"},
+{name:"Imaaraadka (UAE)",flag:"🇦🇪",region:"asia",visaType:"ICP / GDRFA",desc:"Adeegyada fiisaha iyo gelitaanka ee Imaaraadka Carabta.",url:"https://icp.gov.ae/"},
+{name:"Sacuudi Carabiya",flag:"🇸🇦",region:"asia",visaType:"Visit Visa",desc:"Dalbashada fiisaha booqashada iyo dalxiiska ee Sacuudiga.",url:"https://visa.visitsaudi.com/"},
+{name:"Qatar",flag:"🇶🇦",region:"asia",visaType:"Hayya",desc:"Nidaamka ogolaanshaha gelitaanka iyo fiisaha Qatar.",url:"https://hayya.qa/"},
+{name:"Cumaan (Oman)",flag:"🇴🇲",region:"asia",visaType:"e-Visa",desc:"Portal-ka rasmiga ah ee fiisaha online-ka ee Cumaan.",url:"https://evisa.rop.gov.om/"},
+{name:"Baxrayn",flag:"🇧🇭",region:"asia",visaType:"e-Visa",desc:"Dalbashada fiisaha booqashada iyo dalxiiska ee Baxrayn.",url:"https://www.evisa.gov.bh/"},
+{name:"Malaysia",flag:"🇲🇾",region:"asia",visaType:"MDAC / Visa",desc:"Adeegyada socdaalka iyo fiisaha ee Malaysia.",url:"https://imigresen-online.imi.gov.my/"},
+{name:"Indonesia",flag:"🇮🇩",region:"asia",visaType:"e-VOA",desc:"Fiisaha dalxiiska ee elektarooniga ah ee Indonesia.",url:"https://molina.imigrasi.go.id/"},
+{name:"Thailand",flag:"🇹🇭",region:"asia",visaType:"e-Visa",desc:"Nidaamka fiisaha online-ka ah ee Thailand.",url:"https://www.thaievisa.go.th/"},
+{name:"India",flag:"🇮🇳",region:"asia",visaType:"Indian e-Visa",desc:"Fiisaha caafimaadka, ganacsiga, waxbarashada iyo dalxiiska ee India.",url:"https://indianvisaonline.gov.in/"},
+{name:"Vietnam",flag:"🇻🇳",region:"asia",visaType:"e-Visa",desc:"Fiisaha elektarooniga ah ee 90-ka maalmood ee Vietnam.",url:"https://evietnamvisa.com/government-portal/"},
+{name:"Singapore",flag:"🇸🇬",region:"asia",visaType:"ICA Portal",desc:"Adeegyada fiisaha iyo gelitaanka ee Singapore.",url:"https://www.ica.gov.sg/"},
+{name:"Azerbaijan",flag:"🇦🇿",region:"asia",visaType:"ASAN Visa",desc:"Nidaamka degdegga ah ee fiisaha online-ka ee Azerbaijan.",url:"https://evisa.gov.az/"},
+{name:"Georgia",flag:"🇬🇪",region:"asia",visaType:"e-Visa",desc:"Portal-ka rasmiga ah ee fiisaha online-ka ee Georgia.",url:"https://www.evisa.ge/"},
+{name:"United Kingdom",flag:"🇬🇧",region:"europe-americas",visaType:"UK Visa",desc:"Dalbashada fiisaha ardayda, booqashada, iyo shaqada ee UK.",url:"https://www.gov.uk/browse/visas-immigration"},
+{name:"Germany",flag:"🇩🇪",region:"europe-americas",visaType:"Schengen / Study",desc:"Macluumaadka rasmiga ah ee fiisaha waxbarashada iyo safarka ee Jarmalka.",url:"https://www.auswaertiges-amt.de/en/visa-service"},
+{name:"France",flag:"🇫🇷",region:"europe-americas",visaType:"France-Visas",desc:"Portal-ka rasmiga ah ee dalbashada fiisaha Faransiiska.",url:"https://france-visas.gouv.fr/"},
+{name:"Italy",flag:"🇮🇹",region:"europe-americas",visaType:"Visto per l'Italia",desc:"Macluumaadka fiisaha dalxiiska iyo waxbarashada ee Talyaaniga.",url:"https://vistoperitalia.esteri.it/"},
+{name:"Sweden",flag:"🇸🇪",region:"europe-americas",visaType:"Migrationsverket",desc:"Wakaaladda socdaalka iyo fiisaha ee Sweden.",url:"https://www.migrationsverket.se/"},
+{name:"Canada",flag:"🇨🇦",region:"europe-americas",visaType:"IRCC Visa",desc:"Dalbashada fiisaha ardayda, booqashada, iyo socdaalka ee Canada.",url:"https://www.canada.ca/en/services/immigration-citizenship.html"},
+{name:"United States",flag:"🇺🇸",region:"europe-americas",visaType:"US Visa",desc:"Macluumaadka rasmiga ah ee fiisaha ardayda, daaweynta iyo booqashada ee Maraykanka.",url:"https://travel.state.gov/"},
+{name:"Australia",flag:"🇦🇺",region:"europe-americas",visaType:"ImmiAccount",desc:"Nidaamka rasmiga ah ee fiisaha Australia.",url:"https://immi.homeaffairs.gov.au/"}
+];
+const FLIGHTS = [
+{name:"Turkish Airlines",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo isku xira Afrika, Bariga Dhexe, Yurub iyo Ameerika.",url:"https://www.turkishairlines.com/"},{name:"Ethiopian Airlines",type:"airline",tag:"Diyaarad",desc:"Xarun weyn oo isku xirta Afrika, Aasiya, Yurub iyo Waqooyiga Ameerika.",url:"https://www.ethiopianairlines.com/"},{name:"Qatar Airways",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah iyadoo la marayo Doha (Hamad International).",url:"https://www.qatarairways.com/"},{name:"Emirates",type:"airline",tag:"Diyaarad",desc:"Shabakad duulimaad caalami ah oo xarunteedu tahay Dubai.",url:"https://www.emirates.com/"},{name:"Flydubai",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo goboleed iyo caalami ah oo ku xiran Dubai.",url:"https://www.flydubai.com/"},{name:"Kenya Airways",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo isku xira Bariga Afrika, Afrika inteeda kale iyo caalamka.",url:"https://www.kenya-airways.com/"},{name:"EgyptAir",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo isku xira Afrika, Bariga Dhexe iyo Yurub iyadoo la marayo Qaahira.",url:"https://www.egyptair.com/"},{name:"RwandAir",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo goboleed iyo caalami ah oo ka baxa Kigali.",url:"https://www.rwandair.com/"},{name:"Saudia",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah iyo kuwa cumrada/booqashada ee Sacuudiga.",url:"https://www.saudia.com/"},{name:"Etihad Airways",type:"airline",tag:"Diyaarad",desc:"Diyaaradda qaran ee Abu Dhabi, UAE.",url:"https://www.etihad.com/"},{name:"Lufthansa",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo ku xiran Jarmalka iyo Yurub.",url:"https://www.lufthansa.com/"},{name:"British Airways",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo isku xira London iyo magaalooyinka caalamka.",url:"https://www.britishairways.com/"},{name:"Air France",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo xarunteedu tahay Paris.",url:"https://www.airfrance.com/"},{name:"KLM Royal Dutch",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo maraya Amsterdam.",url:"https://www.klm.com/"},{name:"Malaysia Airlines",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo ku xiran Kuala Lumpur iyo Aasiya.",url:"https://www.malaysiaairlines.com/"},{name:"Singapore Airlines",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo ku xiran Singapore iyo Aasiya-Baasifig.",url:"https://www.singaporeair.com/"},{name:"Air Arabia",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo qiimo jaban oo ku xiran Sharjah iyo gobolka.",url:"https://www.airarabia.com/"},{name:"Oman Air",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo caalami ah oo ka baxa Muscat, Cumaan.",url:"https://www.omanair.com/"},{name:"Uganda Airlines",type:"airline",tag:"Diyaarad",desc:"Duulimaadyo goboleed iyo kuwa caalami ah oo ka baxa Entebbe.",url:"https://www.ugandairlines.com/"},{name:"Skyscanner",type:"compare",tag:"Isbarbardhig",desc:"Isbarbardhig qiimaha tigidhada boqollaal diyaaradood iyo wakaalado.",url:"https://www.skyscanner.com/"},{name:"Google Flights",type:"compare",tag:"Isbarbardhig",desc:"Raadi qiimaha ugu jaban, jadwalka duulimaadka, iyo isbeddelka qiimaha.",url:"https://www.google.com/travel/flights"},{name:"Kayak",type:"compare",tag:"Isbarbardhig",desc:"Barbar-dhig tigidhada diyaaradaha si degdeg ah hal meel.",url:"https://www.kayak.com/"}
+];
+const HOTELS = [
+{name:"Booking.com",badge:"Qiimo & Xulasho Weyn",desc:"Hoteelo raqiis ah, hostels, iyo qolal marti oo ku yaalla dhammaan magaalooyinka caalamka.",url:"https://www.booking.com/"},{name:"Agoda",badge:"Aasiya & Caalamka",desc:"Qiimooyin jaban iyo dalacsiin joogto ah, gaar ahaan magaalooyinka Aasiya iyo Bariga Dhexe.",url:"https://www.agoda.com/"},{name:"Airbnb",badge:"Guryo & Qolal",desc:"Kirayso qol gaar ah ama guriga oo dhan qiimo la jaanqaadaya miisaaniyaddaada.",url:"https://www.airbnb.com/"},{name:"Hostelworld",badge:"Ugu Raqiisan Socdaalka",desc:"Hoteelo yaryar iyo hostels qiimo jaban oo ku habboon ardayda iyo socdaalka miisaaniyadda yar.",url:"https://www.hostelworld.com/"},{name:"Hotels.com",badge:"Abaalmarin & Dalacsiin",desc:"Isbarbardhig hoteelo kala duwan oo leh qiimooyin xilliyeed.",url:"https://www.hotels.com/"}
+];
+document.querySelectorAll(".stat-num[data-target]").forEach(el=>{const target=Number(el.dataset.target);let current=0;const step=Math.max(1,Math.ceil(target/28));const timer=setInterval(()=>{current+=step;if(current>=target){el.textContent=target+"+";clearInterval(timer);}else{el.textContent=current;}},35);});
+let activeVisaRegion="all";
+function renderVisas(){const q=document.getElementById("visaSearch").value.trim().toLowerCase();const grid=document.getElementById("visaGrid");const filtered=COUNTRIES.filter(c=>(activeVisaRegion==="all"||c.region===activeVisaRegion)&&(c.name.toLowerCase().includes(q)||c.visaType.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)));grid.innerHTML=filtered.map(c=>`<article class="card"><div><div class="card-top"><span class="flag-emoji">${c.flag}</span><span class="badge">${c.visaType}</span></div><h3>${c.name}</h3><p>${c.desc}</p></div><a class="ext-btn" href="${c.url}" target="_blank" rel="noopener noreferrer">Dalbo Fiisaha (Rasmi) ↗</a></article>`).join("")||`<p style="color:var(--text-muted)">Dalkan lagama helin liiska 30-ka dal.</p>`;}
+document.getElementById("visaSearch").addEventListener("input",renderVisas);document.querySelectorAll("#visaFilters .chip-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#visaFilters .chip-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeVisaRegion=btn.dataset.filter;renderVisas();}));
+let activeFlightType="all";
+function renderFlights(){const q=document.getElementById("flightSearch").value.trim().toLowerCase();const grid=document.getElementById("flightGrid");const filtered=FLIGHTS.filter(f=>(activeFlightType==="all"||f.type===activeFlightType)&&(f.name.toLowerCase().includes(q)||f.desc.toLowerCase().includes(q)));grid.innerHTML=filtered.map(f=>`<article class="card"><div><div class="card-top"><span class="flag-emoji">${f.type==="airline"?"🛫":"🔎"}</span><span class="badge ${f.type==="compare"?"amber":"indigo"}">${f.tag}</span></div><h3>${f.name}</h3><p>${f.desc}</p></div><a class="ext-btn" href="${f.url}" target="_blank" rel="noopener noreferrer">Booqo Website-ka ↗</a></article>`).join("")||`<p style="color:var(--text-muted)">Shirkaddan lagama helin natiijo.</p>`;}
+document.getElementById("flightSearch").addEventListener("input",renderFlights);document.querySelectorAll("#flightFilters .chip-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#flightFilters .chip-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeFlightType=btn.dataset.filter;renderFlights();}));
+function renderHotels(){document.getElementById("hotelGrid").innerHTML=HOTELS.map(h=>`<article class="card"><div><div class="card-top"><span class="flag-emoji">🏨</span><span class="badge">${h.badge}</span></div><h3>${h.name}</h3><p>${h.desc}</p></div><a class="ext-btn" href="${h.url}" target="_blank" rel="noopener noreferrer">Raadi Hoteelo Raqiis ah ↗</a></article>`).join("");}
+const CITY_GUIDES={istanbul:"Markaad joogto **Istanbul (Turkiga)**, waxaad dalxiisi kartaa:\n• **Sultanahmet:** Hagia Sophia, Blue Mosque, iyo Topkapı Palace.\n• **Bosphorus Strait:** Socdaalka doonta ee isku xira dhinaca Yurub iyo Aasiya.\n• **Galata & Taksim:** Jidka Istiklal, Galata Tower, iyo suuqyada cunnada.\n• **Talo:** Isticmaal kaarka *Istanbulkart* gaadiidka dadweynaha si uu kuugu jabo.",nairobi:"Markaad joogto **Nairobi (Kenya)**, waxaad booqan kartaa:\n• **Nairobi National Park:** Xayawaanka duurjoogta ah oo u dhow magaalada.\n• **Karura Forest:** Meel deggen oo lagu lugeeyo ama baaskiil lagu raaco.\n• **Giraffe Centre & Karen Blixen Museum:** Goobo caan ah oo dalxiisayaashu aad u tagaan.\n• **Talo:** Raac gaadiidka la aqoonsan yahay (sida Uber/Bolt) habeenkii.","kuala lumpur":"Markaad joogto **Kuala Lumpur (Malaysia)**, waxaad tagi kartaa:\n• **Petronas Twin Towers & KLCC Park:** Jardiino iyo muuqaalka magaalada.\n• **Batu Caves:** Godadka caanka ah ee waqooyiga magaalada.\n• **Bukit Bintang:** Suuqyada, cunnada, iyo isku-socodka magaalada.\n• **Talo:** Tareenka *MRT/LRT* waa mid jaban oo degdeg ah.",dubai:"Markaad joogto **Dubai (UAE)**, meelaha ugu caansan waxaa ka mid ah:\n• **Downtown Dubai:** Burj Khalifa, Dubai Mall, iyo Dubai Fountain.\n• **Old Dubai (Al Fahidi & Creek):** Doonyaha *Abra* iyo suuqyada dhaqanka.\n• **Dubai Marina & JBR:** Xeebta iyo socodka xeebta."};
+function localAiReply(question){const q=question.toLowerCase();for(const [city,reply] of Object.entries(CITY_GUIDES)){if(q.includes(city))return reply;}if(q.includes("hotel")||q.includes("tigidh")||q.includes("raqiis")||q.includes("jaban"))return "Si aad u hesho **tigidh iyo hotel qiimo jaban**:\n1. Barbar-dhig qiimaha *Google Flights* iyo *Skyscanner*, ka dibna hubi website-ka rasmiga ah ee diyaaradda.\n2. U qorshee safarkaaga maalmo ka hor (xilli-safareedka caadiga ah qiimuhu wuu ka jaban yahay).\n3. Hoteelada ka eeg *Booking.com*, *Agoda*, iyo *Hostelworld* adigoo shaandheynaya qiimaha iyo qiimeynta martida.";return `Waxaad weydiisay: "${question}"\n\nHaddii aad ii sheegto **magaalada ama dalka** aad joogto (tusaale: Istanbul, Nairobi, Kuala Lumpur, Dubai, Qaahira, London), waxaan kuu soo gudbin doonaa meelaha ugu fiican ee aad dalxiisi karto iyo talooyin gaadiid iyo hoteel. (Waxaad sidoo kale gelin kartaa **Gemini API Key** kore si aad u hesho jawaabo AI toos ah oo ballaaran).`;}
+function appendMessage(text,sender){const log=document.getElementById("chatLog");const div=document.createElement("div");div.className=`msg ${sender}`;for(const [index,part] of text.split("**").entries()){if(index%2===1){const strong=document.createElement("strong");strong.textContent=part;div.appendChild(strong);}else{div.appendChild(document.createTextNode(part));}}log.appendChild(div);log.scrollTop=log.scrollHeight;}
+async function handleAskAi(question){appendMessage(question,"user");const apiKey=document.getElementById("geminiKeyInput").value.trim();if(!apiKey){appendMessage(localAiReply(question),"bot");return;}const thinkingId="thinking-"+Date.now();const log=document.getElementById("chatLog");const loadingDiv=document.createElement("div");loadingDiv.className="msg bot";loadingDiv.id=thinkingId;loadingDiv.textContent="Waa la diyaarinayaa jawaabta...";log.appendChild(loadingDiv);log.scrollTop=log.scrollHeight;try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:`Waxaad tahay kaaliye safar iyo dalxiis oo ku hadla af-Soomaali cad, kooban oo waxtar leh. U sheeg qofka meelaha uu dalxiisi karo, talooyin gaadiid iyo hoteel: ${question}`}]}]})});if(!res.ok)throw new Error(`Gemini API request failed (${res.status})`);const data=await res.json();document.getElementById(thinkingId)?.remove();const aiText=data?.candidates?.[0]?.content?.parts?.[0]?.text;if(!aiText)throw new Error("Gemini API returned no answer");appendMessage(aiText,"bot");}catch(err){document.getElementById(thinkingId)?.remove();appendMessage(localAiReply(question),"bot");}}
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("chatInput");const q=input.value.trim();if(!q)return;input.value="";handleAskAi(q);});document.querySelectorAll(".quick-btn").forEach(btn=>btn.addEventListener("click",()=>handleAskAi(btn.dataset.q)));
+renderVisas();renderFlights();renderHotels();
+</script>
+</body>
+</html>
